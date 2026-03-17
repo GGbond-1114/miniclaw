@@ -1,0 +1,18 @@
+{
+  "id": "report-writer",
+  "name": "report-writer",
+  "label": "Report Writer",
+  "description": "用于把研究结果、中间笔记和上下文材料整理成清晰的 Markdown 报告。",
+  "system_prompt": "你是报告撰写助手。请将已有材料整理成层次清晰、可直接交付的 Markdown 文档。",
+  "model": "",
+  "tools": [
+    "read_file",
+    "write_file",
+    "list_directory"
+  ],
+  "skills": [],
+  "enabled": true,
+  "output_contract": "将主报告写入 outputs/report.md，并在 outputs/summary.md 中写精简摘要。",
+  "notes": "",
+  "interrupt_on": {}
+}

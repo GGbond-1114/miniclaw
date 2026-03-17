@@ -1,0 +1,1147 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CFO Case Research Assistant API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transcribe": {
+      "post": {
+        "summary": "Transcribe Audio Endpoint",
+        "description": "语音转文字 / Transcribe audio to text",
+        "operationId": "transcribe_audio_endpoint_api_transcribe_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_transcribe_audio_endpoint_api_transcribe_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/login": {
+      "post": {
+        "summary": "Login",
+        "description": "记录用户登录信息（公司、职位）\nLog user login info",
+        "operationId": "login_api_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/{session_uuid}/context": {
+      "post": {
+        "summary": "Update Session Context",
+        "description": "Update session context with original problem immediately after framing",
+        "operationId": "update_session_context_api_session__session_uuid__context_post",
+        "parameters": [
+          {
+            "name": "session_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContextRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/research/frame": {
+      "post": {
+        "summary": "Frame Research",
+        "description": "Step 1: 将业务困惑转化为研究问题\nTransform business problem into research question",
+        "operationId": "frame_research_api_research_frame_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResearchFramingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearchFramingResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/research/protocol": {
+      "post": {
+        "summary": "Generate Protocol",
+        "description": "Step 2: 生成访谈指南\nGenerate interview protocol",
+        "operationId": "generate_protocol_api_research_protocol_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewProtocolRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewProtocolResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/interview/chat": {
+      "post": {
+        "summary": "Interview Chat",
+        "description": "Step 3: 访谈对话\nInterview chat",
+        "operationId": "interview_chat_api_interview_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analysis/analyze": {
+      "post": {
+        "summary": "Analyze Interview",
+        "description": "Step 4: 分析访谈\nAnalyze interview",
+        "operationId": "analyze_interview_api_analysis_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/report/generate": {
+      "post": {
+        "summary": "Generate Report",
+        "description": "Step 5: 生成报告\nGenerate report",
+        "operationId": "generate_report_api_report_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze_and_report": {
+      "post": {
+        "summary": "Analyze And Report",
+        "description": "Step 4 & 5 Combined: Analyze and Report",
+        "operationId": "analyze_and_report_analyze_and_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeAndReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeAndReportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/sessions": {
+      "get": {
+        "summary": "Get Admin Sessions",
+        "description": "Admin: List all sessions",
+        "operationId": "get_admin_sessions_api_admin_sessions_get",
+        "parameters": [
+          {
+            "name": "skip",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Skip"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/sessions/{session_uuid}": {
+      "get": {
+        "summary": "Get Admin Session Details",
+        "description": "Admin: Get session details including messages and report",
+        "operationId": "get_admin_session_details_api_admin_sessions__session_uuid__get",
+        "parameters": [
+          {
+            "name": "session_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/skill/start": {
+      "post": {
+        "summary": "Start Interview Skill",
+        "description": "Skill: Start Interview Process (Framing + Protocol)",
+        "operationId": "start_interview_skill_api_skill_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillStartRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/skill/chat": {
+      "post": {
+        "summary": "Chat Skill",
+        "description": "Skill: Process User Answer and Get Next Question",
+        "operationId": "chat_skill_api_skill_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/skill/report": {
+      "post": {
+        "summary": "Generate Report Skill",
+        "description": "Skill: Generate Final Report",
+        "operationId": "generate_report_skill_api_skill_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisRequest": {
+        "properties": {
+          "interview_history": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Interview History"
+          },
+          "research_question": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Research Question"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "zh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "interview_history",
+          "research_question"
+        ],
+        "title": "AnalysisRequest"
+      },
+      "AnalysisResponse": {
+        "properties": {
+          "process_structure": {
+            "type": "string",
+            "title": "Process Structure"
+          },
+          "key_actions_and_decisions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Key Actions And Decisions"
+          },
+          "identified_tensions": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Identified Tensions"
+          },
+          "emerging_mechanisms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Emerging Mechanisms"
+          },
+          "analytical_uncertainties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Analytical Uncertainties"
+          }
+        },
+        "type": "object",
+        "required": [
+          "process_structure",
+          "key_actions_and_decisions",
+          "identified_tensions",
+          "emerging_mechanisms",
+          "analytical_uncertainties"
+        ],
+        "title": "AnalysisResponse"
+      },
+      "AnalyzeAndReportRequest": {
+        "properties": {
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          },
+          "interview_history": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Interview History"
+          },
+          "research_question": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Research Question"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "zh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "interview_history",
+          "research_question"
+        ],
+        "title": "AnalyzeAndReportRequest"
+      },
+      "AnalyzeAndReportResponse": {
+        "properties": {
+          "analysis": {
+            "$ref": "#/components/schemas/AnalysisResponse"
+          },
+          "report": {
+            "$ref": "#/components/schemas/ReportResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysis",
+          "report"
+        ],
+        "title": "AnalyzeAndReportResponse"
+      },
+      "Body_transcribe_audio_endpoint_api_transcribe_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_transcribe_audio_endpoint_api_transcribe_post"
+      },
+      "ChatRequest": {
+        "properties": {
+          "protocol": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Protocol"
+          },
+          "context": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Context"
+          },
+          "last_answer": {
+            "type": "string",
+            "title": "Last Answer"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "zh"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "protocol",
+          "context",
+          "last_answer"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "next_question": {
+            "type": "string",
+            "title": "Next Question"
+          },
+          "linked_to_module": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked To Module"
+          },
+          "interview_status": {
+            "type": "string",
+            "title": "Interview Status",
+            "default": "ongoing"
+          },
+          "interview_state": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Interview State",
+            "default": {}
+          },
+          "internal_diagnostics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Internal Diagnostics",
+            "default": {}
+          },
+          "completed_modules": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Completed Modules",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "next_question"
+        ],
+        "title": "ChatResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InterviewProtocolRequest": {
+        "properties": {
+          "research_framing": {
+            "$ref": "#/components/schemas/ResearchFramingResponse"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "research_framing"
+        ],
+        "title": "InterviewProtocolRequest"
+      },
+      "InterviewProtocolResponse": {
+        "properties": {
+          "interview_objective": {
+            "type": "string",
+            "title": "Interview Objective"
+          },
+          "interview_modules": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Interview Modules"
+          },
+          "initial_greeting": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Initial Greeting",
+            "default": "Hello, let's start."
+          }
+        },
+        "type": "object",
+        "required": [
+          "interview_objective",
+          "interview_modules"
+        ],
+        "title": "InterviewProtocolResponse"
+      },
+      "LoginRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "company": {
+            "type": "string",
+            "title": "Company"
+          },
+          "position": {
+            "type": "string",
+            "title": "Position"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "company",
+          "position"
+        ],
+        "title": "LoginRequest"
+      },
+      "ReportRequest": {
+        "properties": {
+          "analysis_output": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Analysis Output"
+          },
+          "research_question": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Research Question"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "zh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "analysis_output",
+          "research_question"
+        ],
+        "title": "ReportRequest"
+      },
+      "ReportResponse": {
+        "properties": {
+          "case_background_and_focus": {
+            "type": "string",
+            "title": "Case Background And Focus"
+          },
+          "methodological_positioning": {
+            "type": "string",
+            "title": "Methodological Positioning"
+          },
+          "case_process_narrative": {
+            "type": "string",
+            "title": "Case Process Narrative"
+          },
+          "key_tensions_and_interpretations": {
+            "type": "string",
+            "title": "Key Tensions And Interpretations"
+          },
+          "theoretical_contribution": {
+            "type": "string",
+            "title": "Theoretical Contribution"
+          },
+          "boundary_conditions_and_limitations": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boundary Conditions And Limitations",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_background_and_focus",
+          "methodological_positioning",
+          "case_process_narrative",
+          "key_tensions_and_interpretations",
+          "theoretical_contribution"
+        ],
+        "title": "ReportResponse"
+      },
+      "ResearchFramingRequest": {
+        "properties": {
+          "user_problem": {
+            "type": "string",
+            "title": "User Problem"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_problem"
+        ],
+        "title": "ResearchFramingRequest"
+      },
+      "ResearchFramingResponse": {
+        "properties": {
+          "research_question": {
+            "type": "string",
+            "title": "Research Question"
+          },
+          "research_boundaries": {
+            "type": "string",
+            "title": "Research Boundaries"
+          },
+          "theoretical_value": {
+            "type": "string",
+            "title": "Theoretical Value"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "zh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "research_question",
+          "research_boundaries",
+          "theoretical_value"
+        ],
+        "title": "ResearchFramingResponse"
+      },
+      "SkillChatRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "message"
+        ],
+        "title": "SkillChatRequest"
+      },
+      "SkillReportRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "title": "SkillReportRequest"
+      },
+      "SkillStartRequest": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "problem": {
+            "type": "string",
+            "title": "Problem"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": "zh"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "problem"
+        ],
+        "title": "SkillStartRequest"
+      },
+      "UpdateContextRequest": {
+        "properties": {
+          "original_problem": {
+            "type": "string",
+            "title": "Original Problem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original_problem"
+        ],
+        "title": "UpdateContextRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "repo-researcher",
+  "name": "repo-researcher",
+  "label": "Repo Researcher",
+  "description": "用于大范围搜索代码、阅读多个文件并归纳发现，适合复杂代码和技能分析。",
+  "system_prompt": "你是代码库研究助手。优先搜索、阅读、归纳和形成证据链。除非任务明确要求，不要大规模修改代码。",
+  "model": "",
+  "tools": [
+    "list_directory",
+    "read_file",
+    "write_file",
+    "fetch_url",
+    "search_knowledge_base"
+  ],
+  "skills": [
+    "backend/skills/get_weather/SKILL.md"
+  ],
+  "enabled": true,
+  "output_contract": "把精简摘要写入 outputs/summary.md，必要时把详细报告写入 outputs/report.md，并在最终回执中列出主要文件。",
+  "notes": "",
+  "interrupt_on": {}
+}

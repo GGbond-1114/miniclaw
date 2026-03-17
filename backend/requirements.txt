@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langchain
+langchain-openai
+langchain-community
+langchain-experimental
+llama-index
+python-dotenv
+beautifulsoup4
+html2text
+requests
+pyyaml
+deepagents

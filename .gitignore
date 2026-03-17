@@ -1,0 +1,43 @@
+# Local environments
+.venv/
+venv/
+backend/.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+backend/.env
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend dependencies/build artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/coverage/
+frontend/tsconfig.tsbuildinfo
+
+# Runtime logs and local tool state
+.codex-run/
+.claude/
+*.log
+
+# Local Markdown docs
+/*.md
+!/README.md
+/review_files/*.md
+/review_files/**/*.md
+
+# App runtime data
+backend/sessions/*.json
+backend/storage/subagent_tasks/
